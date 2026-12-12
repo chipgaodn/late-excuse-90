@@ -8,9 +8,15 @@ Writes exactly one line - an original, human, funny excuse - to
 import os
 
 LINE = (
-    "My alarm snoozed itself, dreamed of being a sundial, "
-    "and woke me up just to say I was late."
+    "My car joined a parade this morning "
+    "and I was too polite to leave."
 )
+
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 200
+# characters, not only white space. Fail loudly instead of
+# silently writing an entry the judge would refuse.
+if not (1 <= len(LINE) <= 200) or not LINE.strip() or "\n" in LINE:
+    raise ValueError(f"excuse line violates the gate: {LINE!r}")
 
 
 def main() -> int:
